@@ -1,0 +1,60 @@
+# Decap CMS configuration for The Daily Pour
+# Reference: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Local backend lets you preview the CMS locally with:
+#   npx decap-server
+# while running your site at the same time. Comment out for prod.
+local_backend: true
+
+# Where uploaded images go. The folder is committed to the repo.
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# A single collection containing the posts list.
+collections:
+  - name: blog
+    label: "Blog"
+    label_singular: "Blog"
+    files:
+      - name: posts
+        label: "All Blog Posts"
+        file: "content/posts.json"
+        format: "json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            label_singular: "Post"
+            summary: "{{fields.title}} — {{fields.date}}"
+            collapsed: false
+            fields:
+              - label: "Slug (URL)"
+                name: "id"
+                widget: "string"
+                hint: "Kebab-case, used in the URL. e.g. why-cortado"
+                pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Lowercase letters, numbers, and hyphens only']
+              - label: "Title"
+                name: "title"
+                widget: "string"
+              - label: "Date"
+                name: "date"
+                widget: "datetime"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+                format: "YYYY-MM-DD"
+                hint: "Posts sort newest-first by this date."
+              - label: "Excerpt"
+                name: "excerpt"
+                widget: "text"
+                hint: "1–3 sentences. Shown on the journal index."
+              - label: "Body"
+                name: "body"
+                widget: "markdown"
+                hint: "Use ## for subheads and > for pull quotes."
+                buttons:
+                  ["bold", "italic", "link", "heading-two", "quote", "bulleted-list", "numbered-list"]
+                editor_components: ["image", "code-block"]

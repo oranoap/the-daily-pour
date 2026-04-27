@@ -1,0 +1,315 @@
+/* ============================================================
+   data-recipes.js
+   Recipe schema (per spec §9.2):
+   {
+     id:            string  // URL slug, kebab-case
+     name:          string  // display name
+     category:      string  // see RECIPE_CATEGORIES below
+     description:   string  // one-line dry blurb
+     ingredients:   string[]
+     steps:         string[]
+     homeCost:      number  // USD, what it costs to make at home
+     cafePrice:     number  // USD, comparable cafe price
+     cafeReference: string  // e.g. "Starbucks grande"
+     minutes:       number  // active + passive time
+     difficulty:    'Easy' | 'Medium' | 'Hard'
+     note:          string  // handwritten one-liner (Caveat)
+     source:        string  // attribution, optional
+   }
+   The site renders however many recipes are present — empty,
+   12, or 200. Backfill freely.
+   ============================================================ */
+
+window.RECIPE_CATEGORIES = {
+  'hot-espresso':   'Hot espresso',
+  'cold-espresso':  'Cold espresso',
+  'drip-pour-over': 'Drip & pour-over',
+  'cold-brew':      'Cold brew',
+  'tea-based':      'Tea-based',
+  'specialty':      'Specialty / flavored',
+  'regional':       'Regional classics',
+  'dessert-spiked': 'Dessert / spiked',
+  'seasonal':       'Seasonal',
+  'non-coffee':     'Non-coffee',
+};
+
+window.RECIPES = [
+  {
+    id: 'latte',
+    name: 'Cafe Latte',
+    category: 'hot-espresso',
+    description: 'Silky microfoam, a slow pour.',
+    ingredients: [
+      '1 double shot espresso (about 2 fl oz, from 18g beans)',
+      '6 fl oz whole milk',
+    ],
+    steps: [
+      'Pull a double shot of espresso into a warmed cup.',
+      'Steam 6 fl oz of milk to about 150°F with light foam.',
+      'Pour the milk in steadily, finishing with a thin foam layer.',
+    ],
+    homeCost: 0.92,
+    cafePrice: 5.75,
+    cafeReference: 'Starbucks grande',
+    minutes: 6,
+    difficulty: 'Easy',
+    note: 'Silky microfoam, a slow pour.',
+    source: 'Italian tradition',
+  },
+  {
+    id: 'capp',
+    name: 'Cappuccino',
+    category: 'hot-espresso',
+    description: 'Equal parts espresso, milk, foam.',
+    ingredients: [
+      '1 double shot espresso',
+      '4 fl oz whole milk',
+    ],
+    steps: [
+      'Pull a double shot into a 6 oz cup.',
+      'Steam 4 fl oz of milk to 150°F with a generous, drier foam.',
+      'Pour from low and close to build the foam cap to roughly a third of the drink.',
+    ],
+    homeCost: 0.88,
+    cafePrice: 5.25,
+    cafeReference: 'Starbucks grande',
+    minutes: 5,
+    difficulty: 'Easy',
+    note: 'Equal parts espresso, milk, foam.',
+    source: 'Italian tradition',
+  },
+  {
+    id: 'flatwhite',
+    name: 'Flat White',
+    category: 'hot-espresso',
+    description: 'Velvet, not foam. The difference matters.',
+    ingredients: [
+      '1 double shot espresso',
+      '5 fl oz whole milk',
+    ],
+    steps: [
+      'Pull a ristretto-leaning double shot into a 6 oz cup.',
+      'Steam 5 fl oz of milk to a glossy, paint-thick texture — barely any foam.',
+      'Pour close to the surface so the milk integrates flat across the top.',
+    ],
+    homeCost: 0.95,
+    cafePrice: 5.50,
+    cafeReference: 'Blue Bottle 8 oz',
+    minutes: 5,
+    difficulty: 'Medium',
+    note: 'Velvet, not foam. The difference matters.',
+    source: 'Australia / NZ',
+  },
+  {
+    id: 'cortado',
+    name: 'Cortado',
+    category: 'hot-espresso',
+    description: 'Half espresso, half warm milk.',
+    ingredients: [
+      '1 double shot espresso',
+      '2 fl oz whole milk',
+    ],
+    steps: [
+      'Pull a double shot into a 4-oz gibraltar glass.',
+      'Steam 2 fl oz of milk to 140°F with almost no foam.',
+      'Pour the milk in slowly until the glass is full.',
+    ],
+    homeCost: 0.85,
+    cafePrice: 5.00,
+    cafeReference: 'specialty cafe',
+    minutes: 4,
+    difficulty: 'Easy',
+    note: 'Half espresso, half warm milk.',
+    source: 'Spanish tradition',
+  },
+  {
+    id: 'americano',
+    name: 'Americano',
+    category: 'hot-espresso',
+    description: 'Hot water, then espresso. Soft, not strong.',
+    ingredients: [
+      '1 double shot espresso',
+      '6 fl oz hot water (~200°F)',
+    ],
+    steps: [
+      'Heat 6 fl oz of water to just under boiling.',
+      'Pour the water into the cup first.',
+      'Pull the espresso shot directly into the water to keep the crema intact.',
+    ],
+    homeCost: 0.55,
+    cafePrice: 4.25,
+    cafeReference: 'Starbucks grande',
+    minutes: 4,
+    difficulty: 'Easy',
+    note: 'Water first, then espresso — keeps the crema.',
+    source: 'GI WWII tradition',
+  },
+  {
+    id: 'mocha',
+    name: 'Mocha',
+    category: 'specialty',
+    description: 'Dark chocolate, warmed slow.',
+    ingredients: [
+      '1 double shot espresso',
+      '1 tbsp dark chocolate syrup (or melted dark chocolate)',
+      '6 fl oz whole milk',
+    ],
+    steps: [
+      'Stir the chocolate syrup into the cup.',
+      'Pull a double shot directly onto the chocolate; stir to dissolve.',
+      'Steam 6 fl oz of milk to 150°F with light foam and pour to fill.',
+    ],
+    homeCost: 1.10,
+    cafePrice: 6.25,
+    cafeReference: 'Starbucks grande',
+    minutes: 8,
+    difficulty: 'Medium',
+    note: 'Dark chocolate, warmed slow.',
+    source: 'American cafe staple',
+  },
+  {
+    id: 'iced-latte',
+    name: 'Iced Latte',
+    category: 'cold-espresso',
+    description: 'Espresso over ice, milk to fill.',
+    ingredients: [
+      '1 double shot espresso, cooled briefly',
+      '1 cup ice',
+      '6 fl oz cold whole milk',
+    ],
+    steps: [
+      'Pull a double shot and let it sit for 30 seconds so it stops "cooking."',
+      'Fill a 16 oz glass with ice; pour milk over the top.',
+      'Pour the espresso in last so it layers visibly before you stir.',
+    ],
+    homeCost: 0.98,
+    cafePrice: 5.95,
+    cafeReference: 'Starbucks grande',
+    minutes: 4,
+    difficulty: 'Easy',
+    note: 'Pour the shot last — keeps the layers honest.',
+    source: 'Modern cafe staple',
+  },
+  {
+    id: 'coldbrew',
+    name: 'Cold Brew',
+    category: 'cold-brew',
+    description: '12 hours in the fridge. Worth it.',
+    ingredients: [
+      '4 oz coarse-ground coffee',
+      '32 fl oz cold filtered water',
+    ],
+    steps: [
+      'Combine grounds and water in a jar; stir to wet.',
+      'Refrigerate 12–18 hours.',
+      'Strain through a paper filter or fine mesh, twice if needed.',
+      'Serve over ice. Keeps a week.',
+    ],
+    homeCost: 0.65,
+    cafePrice: 5.50,
+    cafeReference: 'Stumptown 16 oz',
+    minutes: 12,
+    difficulty: 'Easy',
+    note: '12 hours in the fridge. Worth it.',
+    source: 'Stumptown popularized',
+  },
+  {
+    id: 'v60',
+    name: 'V60 Pour-Over',
+    category: 'drip-pour-over',
+    description: 'Bloom, four pulses, three minutes.',
+    ingredients: [
+      '20g medium-fine coffee',
+      '320g water at 200°F',
+      'Hario V60 dripper, paper filter',
+    ],
+    steps: [
+      'Rinse the paper filter with hot water; discard the water.',
+      'Add grounds, level the bed.',
+      'Bloom: pour 50g of water in spirals; wait 30s.',
+      'Pour to 150g over 30s; wait 15s.',
+      'Pour to 250g over 30s; wait 15s.',
+      'Pour to 320g over 20s. Total brew time: ~3:00–3:30.',
+    ],
+    homeCost: 0.42,
+    cafePrice: 5.50,
+    cafeReference: 'specialty pour-over bar',
+    minutes: 6,
+    difficulty: 'Medium',
+    note: 'Bloom, four pulses, three minutes.',
+    source: 'Hario / Tetsu Kasuya method',
+  },
+  {
+    id: 'matcha-latte',
+    name: 'Matcha Latte',
+    category: 'tea-based',
+    description: 'Whisked matcha, foamed oat milk.',
+    ingredients: [
+      '2g ceremonial-grade matcha',
+      '2 fl oz hot water (175°F)',
+      '6 fl oz oat milk',
+    ],
+    steps: [
+      'Sift matcha into a wide bowl. Add hot water.',
+      'Whisk in a "W" until frothy, ~20 seconds.',
+      'Steam or warm 6 fl oz of oat milk to 140°F.',
+      'Pour milk into a glass, then the matcha on top.',
+    ],
+    homeCost: 1.05,
+    cafePrice: 6.50,
+    cafeReference: 'Blue Bottle 12 oz',
+    minutes: 5,
+    difficulty: 'Easy',
+    note: 'W-whisk, hot water, then milk.',
+    source: 'Japanese tea tradition',
+  },
+  {
+    id: 'pumpkin-spice-latte',
+    name: 'Pumpkin Spice Latte',
+    category: 'seasonal',
+    description: 'The fall one. Real pumpkin, real spice.',
+    ingredients: [
+      '1 double shot espresso',
+      '1 tbsp pumpkin purée',
+      '1 tbsp brown sugar',
+      '1/4 tsp pumpkin pie spice',
+      '6 fl oz whole milk',
+    ],
+    steps: [
+      'Whisk the pumpkin, sugar, and spice into the cold milk.',
+      'Steam the milk to 150°F — it will foam slower with the purée in.',
+      'Pull a double shot into the cup; pour the spiced milk over.',
+      'Optional: dust with a pinch more spice on top.',
+    ],
+    homeCost: 1.35,
+    cafePrice: 6.95,
+    cafeReference: 'Starbucks grande',
+    minutes: 8,
+    difficulty: 'Medium',
+    note: 'Real pumpkin earns its keep.',
+    source: 'Starbucks 2003',
+  },
+  {
+    id: 'dirty-chai',
+    name: 'Dirty Chai',
+    category: 'specialty',
+    description: 'Spiced chai with an espresso shot.',
+    ingredients: [
+      '1 chai concentrate (3 fl oz) or strong-brewed chai',
+      '1 double shot espresso',
+      '5 fl oz whole milk',
+    ],
+    steps: [
+      'Warm the chai concentrate gently in a cup.',
+      'Pull a double shot directly into the chai.',
+      'Steam the milk to 150°F with light foam; pour to fill.',
+    ],
+    homeCost: 1.40,
+    cafePrice: 6.50,
+    cafeReference: 'Philz Coffee',
+    minutes: 6,
+    difficulty: 'Easy',
+    note: 'Chai with a shot — sweet, spiced, awake.',
+    source: 'American cafe invention',
+  },
+];

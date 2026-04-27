@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Daily Pour — coffee recipes, made at home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><ellipse cx='20' cy='20' rx='9' ry='13' transform='rotate(-20 20 20)' fill='none' stroke='%232B1D14' stroke-width='2.5'/><path d='M14 12 Q20 20 26 28' transform='rotate(-20 20 20)' fill='none' stroke='%232B1D14' stroke-width='2.5' stroke-linecap='round'/></svg>" />
+  <meta name="description" content="Cafe drink recipes, brewed slow at your counter. Plus the math on what you'd save." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+</head>
+<body class="page">
+
+  <nav class="chalk-nav" aria-label="Main">
+    <a class="chalk-nav__logo" href="index.html">The Daily Pour</a>
+    <div class="chalk-nav__links">
+      <a href="menu.html">Today's Menu</a>
+      <a href="#">Techniques</a>
+      <a href="#">Beans</a>
+      <a href="journal.html">Journal</a>
+      <a href="#">Our Story</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================
+         HERO — four-beat dissolve animation.
+         Beat 1 (2s): shop draws in. Beat 2 (1s): shop fades out.
+         Beat 3 (2s): pour scene draws in. Beat 4 (1s): tools fade,
+         steam loops, headline fades in. GSAP timeline in home.js.
+         ============================================================ -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="hero__title" data-hero-headline>
+          Your favorite<br/>
+          <em>coffee recipes.</em>
+        </h1>
+      </div>
+      <div class="hero__art">
+        <svg id="hero-svg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+          <!-- BEAT 1 + 2: Shop scene -->
+          <g id="hero-shop">
+            <!-- Pendant lights (drop in first) -->
+            <path data-draw data-opacity="0.5" d="M180 0 L180 90" stroke-width="0.8"/>
+            <path data-draw d="M180 90 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" stroke-width="1.4"/>
+            <path data-draw data-opacity="0.5" d="M420 0 L420 90" stroke-width="0.8"/>
+            <path data-draw d="M420 90 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" stroke-width="1.4"/>
+
+            <!-- Back wall shelf -->
+            <path data-draw d="M150 200 L260 200" stroke-width="1.3"/>
+            <path data-draw d="M340 200 L450 200" stroke-width="1.3"/>
+            <path data-draw d="M170 200 L170 170 L185 170 L185 200" stroke-width="1.2"/>
+            <path data-draw d="M200 200 L200 160 L215 160 L215 200" stroke-width="1.2"/>
+            <path data-draw d="M230 200 L230 175 L245 175 L245 200" stroke-width="1.2"/>
+            <path data-draw d="M360 200 L360 165 L375 165 L375 200" stroke-width="1.2"/>
+            <path data-draw d="M395 200 L395 170 L410 170 L410 200" stroke-width="1.2"/>
+
+            <!-- Counter -->
+            <path data-draw d="M60 320 L540 320" stroke-width="2.2"/>
+            <path data-draw data-opacity="0.3" d="M70 326 L530 326" stroke-width="0.8"/>
+            <path data-draw d="M60 320 L60 440" stroke-width="1.8"/>
+            <path data-draw d="M540 320 L540 440" stroke-width="1.8"/>
+
+            <!-- Espresso machine on counter -->
+            <path data-draw d="M250 220 L250 320 L350 320 L350 220 Z" stroke-width="2"/>
+            <path data-draw d="M260 220 L260 200 L340 200 L340 220" stroke-width="1.6"/>
+            <path data-draw d="M275 280 L275 295 L290 295 L290 280" stroke-width="1.4"/>
+            <path data-draw d="M310 280 L310 295 L325 295 L325 280" stroke-width="1.4"/>
+            <path data-draw d="M350 240 L370 240 L370 270" stroke-width="1.4"/>
+
+            <!-- Customer silhouettes (head + shoulders, viewed from behind) -->
+            <path data-draw d="M120 290 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0" stroke-width="1.6"/>
+            <path data-draw d="M85 320 Q120 305 155 320" stroke-width="1.8"/>
+            <path data-draw d="M480 295 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0" stroke-width="1.6"/>
+            <path data-draw d="M450 320 Q480 308 510 320" stroke-width="1.8"/>
+
+            <!-- Cups on counter -->
+            <path data-draw d="M180 305 L182 318 Q183 322 187 322 L201 322 Q205 322 206 318 L208 305" stroke-width="1.3"/>
+            <path data-draw d="M178 305 L210 305" stroke-width="1.3"/>
+            <path data-draw d="M390 305 L392 318 Q393 322 397 322 L411 322 Q415 322 416 318 L418 305" stroke-width="1.3"/>
+            <path data-draw d="M388 305 L420 305" stroke-width="1.3"/>
+
+            <!-- Plant on right end of counter -->
+            <path data-draw d="M510 295 L530 295 L527 320 L513 320 Z" stroke-width="1.3"/>
+            <path data-draw data-opacity="0.7" d="M520 295 Q523 280 528 286" stroke-width="1.2"/>
+            <path data-draw data-opacity="0.7" d="M520 295 Q517 282 515 290" stroke-width="1.1"/>
+
+            <!-- Tip jar -->
+            <path data-draw d="M70 295 L70 318 L88 318 L88 295" stroke-width="1.3"/>
+            <text data-hero-tip x="79" y="288" text-anchor="middle"
+                  font-family="Caveat, cursive" font-size="13" fill="var(--caramel)"
+                  style="opacity: 0;">tips</text>
+
+            <!-- Floor & shadow (last, so it draws under everything visually) -->
+            <path data-draw d="M40 440 L560 440" stroke-width="2"/>
+            <path data-draw data-opacity="0.35" d="M60 448 L540 448" stroke-width="0.7"/>
+          </g>
+
+          <!-- BEAT 3 + 4: Pour scene -->
+          <g id="hero-pour" style="opacity: 0;">
+            <!-- Wood table -->
+            <path data-draw d="M0 380 L600 380" stroke-width="2"/>
+            <path data-draw data-opacity="0.3" d="M40 395 L300 395" stroke-width="0.6"/>
+            <path data-draw data-opacity="0.3" d="M340 393 L580 393" stroke-width="0.6"/>
+            <path data-draw data-opacity="0.25" d="M80 412 L520 412" stroke-width="0.5"/>
+
+            <!-- Tools group: sleeve + carafe + stream. Fades out in beat 4. -->
+            <g id="hero-pour-tools">
+              <!-- Sleeve coming in from upper-right corner -->
+              <path data-draw d="M600 60 L520 110 L495 145" stroke-width="1.8"/>
+              <path data-draw d="M600 60 L580 35" stroke-width="1.5"/>
+              <path data-draw data-opacity="0.4" d="M590 50 L555 80" stroke-width="0.8"/>
+              <path data-draw data-opacity="0.4" d="M580 65 L545 95" stroke-width="0.8"/>
+
+              <!-- Gooseneck carafe, tilted to pour down-left -->
+              <g transform="translate(310, 130) rotate(20)">
+                <path data-draw d="M0 60 Q-5 10 80 5 Q165 10 160 60 Q155 105 80 110 Q5 105 0 60 Z" stroke-width="2"/>
+                <path data-draw d="M50 5 L110 5 L105 -10 L55 -10 Z" stroke-width="1.6"/>
+                <path data-draw d="M80 -10 L80 -20 M74 -16 L86 -16" stroke-width="1.4"/>
+                <path data-draw d="M160 25 Q220 25 220 65 Q220 100 160 105" stroke-width="1.8"/>
+                <path data-draw data-opacity="0.4" d="M170 40 Q205 45 205 65 Q205 90 170 95" stroke-width="0.9"/>
+                <path data-draw d="M5 50 Q-30 45 -50 60 Q-65 80 -78 115 Q-87 145 -82 165" stroke-width="2"/>
+                <path data-draw data-opacity="0.6" d="M5 65 Q-25 60 -42 75 Q-55 95 -68 125 Q-75 150 -72 165" stroke-width="1.4"/>
+              </g>
+
+              <!-- Pour stream — SMIL animation. Initially hidden; revealed
+                   mid-beat-3 by the GSAP timeline. -->
+              <g id="hero-pour-stream" style="opacity: 0;">
+                <path d="M210 280 Q235 310 280 345" fill="none" stroke="var(--espresso)" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+                  <animate attributeName="stroke-dasharray" values="0 80; 80 0; 0 80" dur="1.1s" repeatCount="indefinite"/>
+                </path>
+                <path d="M214 282 Q240 312 285 345" fill="none" stroke="var(--espresso)" stroke-width="1.0" stroke-linecap="round" opacity="0.5">
+                  <animate attributeName="stroke-dasharray" values="0 60; 60 0; 0 60" dur="1.4s" begin="0.3s" repeatCount="indefinite"/>
+                </path>
+              </g>
+            </g>
+
+            <!-- Cup on the table — final still frame -->
+            <g id="hero-pour-cup">
+              <path data-draw d="M210 380 Q300 400 390 380" stroke-width="1.8"/>
+              <path data-draw d="M225 350 L235 372 Q238 376 244 376 L356 376 Q362 376 365 372 L375 350" stroke-width="2"/>
+              <path data-draw d="M225 350 L375 350" stroke-width="2"/>
+              <path data-draw d="M375 358 Q400 358 400 370 Q400 382 375 382" stroke-width="1.7"/>
+              <ellipse id="hero-pour-liquid" cx="300" cy="354" rx="68" ry="6"
+                       fill="var(--caramel)" style="opacity: 0;"/>
+            </g>
+
+            <!-- Steam loop — fades in during beat 4 -->
+            <g id="hero-pour-steam" style="opacity: 0;">
+              <path d="M260 340 Q255 320 260 300 Q265 280 260 260" fill="none" stroke="var(--espresso)" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+                <animate attributeName="opacity" values="0.1; 0.6; 0.1" dur="3s" repeatCount="indefinite"/>
+                <animateTransform attributeName="transform" type="translate" values="0 0; -3 -16; 0 0" dur="3s" repeatCount="indefinite"/>
+              </path>
+              <path d="M295 340 Q290 320 295 300 Q300 280 295 260" fill="none" stroke="var(--espresso)" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+                <animate attributeName="opacity" values="0.1; 0.55; 0.1" dur="3.4s" begin="0.7s" repeatCount="indefinite"/>
+                <animateTransform attributeName="transform" type="translate" values="0 0; 1 -18; 0 0" dur="3.4s" begin="0.7s" repeatCount="indefinite"/>
+              </path>
+              <path d="M335 340 Q331 320 335 300 Q339 280 335 260" fill="none" stroke="var(--espresso)" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+                <animate attributeName="opacity" values="0.1; 0.5; 0.1" dur="3.2s" begin="1.3s" repeatCount="indefinite"/>
+                <animateTransform attributeName="transform" type="translate" values="0 0; 3 -16; 0 0" dur="3.2s" begin="1.3s" repeatCount="indefinite"/>
+              </path>
+            </g>
+
+            <!-- Beans on the table -->
+            <path data-draw d="M150 410 Q158 406 164 412 Q158 418 150 410 M157 408 Q157 412 157 416" stroke-width="1.1"/>
+            <path data-draw d="M450 405 Q458 401 464 407 Q458 413 450 405 M457 403 Q457 407 457 411" stroke-width="1.1"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FIVE SCROLL SCENES
+         Each <section> has a text column + an SVG slot. JS fills
+         the slot from SCENES[scene-key] in home.js, then animates
+         on intersection. Scene 1, 3, 5 use creamWarm bg; 2, 4 cream.
+         The svg-first variant flips the grid.
+         ============================================================ -->
+
+    <section class="scene-block scene-block--reverse" style="background: var(--cream-warm);">
+      <div class="scene-block__inner">
+        <div class="scene-block__svg" data-scene="espresso-machine"></div>
+        <div class="scene-block__text fade-in">
+          <p class="eyebrow eyebrow--sm">— the machine warms up —</p>
+          <h2 class="scene-block__title">It starts with <em class="accent">pressure.</em></h2>
+          <p class="scene-block__body">Nine bars, ninety-three degrees, twenty-five seconds. Our recipes break down the ritual — so the cup you pull at your counter tastes like the one you'd pay five bucks for on the corner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-block" style="background: var(--cream);">
+      <div class="scene-block__inner">
+        <div class="scene-block__text fade-in">
+          <p class="eyebrow eyebrow--sm">— then the pour —</p>
+          <h2 class="scene-block__title">Slow water, <em class="accent">bloomed beans.</em></h2>
+          <p class="scene-block__body">Whether it's a pour-over at sunrise or a long shot pulled into a warmed cup, good coffee is mostly patience and a steady hand. We'll walk you through both.</p>
+        </div>
+        <div class="scene-block__svg" data-scene="pour"></div>
+      </div>
+    </section>
+
+    <section class="scene-block scene-block--reverse" style="background: var(--cream-warm);">
+      <div class="scene-block__inner">
+        <div class="scene-block__svg" data-scene="book"></div>
+        <div class="scene-block__text fade-in">
+          <p class="eyebrow eyebrow--sm">— a recipe book, open —</p>
+          <h2 class="scene-block__title">Two hundred recipes, <em class="accent">scribbled out.</em></h2>
+          <p class="scene-block__body">Ingredients, equipment, steps, tips from a barista who actually likes you. Written the way you'd teach a friend, not the way a cookbook talks at you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene-block" style="background: var(--cream);">
+      <div class="scene-block__inner">
+        <div class="scene-block__text fade-in">
+          <p class="eyebrow eyebrow--sm">— the counter fills up —</p>
+          <h2 class="scene-block__title">A pastry, <em class="accent">a sprig, a tip jar.</em></h2>
+          <p class="scene-block__body">The little things make a neighborhood shop feel like a neighborhood shop. We won't ship you croissants — but we'll help you build the rest of the ritual around the cup.</p>
+        </div>
+        <div class="scene-block__svg" data-scene="pastry"></div>
+      </div>
+    </section>
+
+    <section class="scene-block scene-block--reverse" style="background: var(--cream-warm);">
+      <div class="scene-block__inner">
+        <div class="scene-block__svg" data-scene="chalkboard"></div>
+        <div class="scene-block__text fade-in">
+          <p class="eyebrow eyebrow--sm">— and the menu goes up —</p>
+          <h2 class="scene-block__title">Today's board, <em class="accent">fresh chalk.</em></h2>
+          <p class="scene-block__body">A rotating lineup of the drinks worth saving on. Tap any recipe below — each one tells you what it costs at the cafe, what it costs on your counter, and exactly how to close the gap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SAVINGS STRIP
+         data-countup elements are ticked up by home.js when they
+         scroll into view. Spec overrides the bundle's 3rd stat.
+         ============================================================ -->
+    <section class="savings-strip">
+      <div class="savings-strip__inner">
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num">$<span data-countup="4.63" data-decimals="2">0.00</span></div>
+          <div class="savings-strip__cap">saved per cup, on average</div>
+        </div>
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num">$<span data-countup="1690" data-decimals="0">0</span></div>
+          <div class="savings-strip__cap">a year, if you drink one a day</div>
+        </div>
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num"><span data-countup="200" data-decimals="0">0</span></div>
+          <div class="savings-strip__cap">recipes to get you started</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TODAY'S POUR — daily-rotating recipe card. Same drink for
+         every visitor on the same calendar day. home.js renders
+         the card body via renderTodaysPour().
+         ============================================================ -->
+    <section class="todays-pour" data-todays-pour></section>
+
+    <!-- ============================================================
+         FEATURED RECIPES
+         home.js renders six cards into the grid below.
+         ============================================================ -->
+    <section class="featured">
+      <header class="featured__header">
+        <p class="eyebrow eyebrow--sm">— featured —</p>
+        <h2 class="featured__title">Six to start with.</h2>
+      </header>
+      <div class="recipe-grid" data-featured-grid></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__beans" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(-20 20 20)" />
+        <path d="M14 12 Q20 20 26 28" transform="rotate(-20 20 20)" />
+      </svg>
+      <svg viewBox="0 0 40 40" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(-20 20 20)" />
+        <path d="M14 12 Q20 20 26 28" transform="rotate(-20 20 20)" />
+      </svg>
+      <svg viewBox="0 0 40 40" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(-20 20 20)" />
+        <path d="M14 12 Q20 20 26 28" transform="rotate(-20 20 20)" />
+      </svg>
+    </div>
+    <div class="site-footer__tagline">brewed with care · come back tomorrow</div>
+  </footer>
+
+  <script src="js/data-recipes.js" defer></script>
+  <script src="js/data-pricing.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/music.js" defer></script>
+</body>
+</html>

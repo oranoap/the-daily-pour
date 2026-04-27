@@ -1,0 +1,23 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local config (machine-specific, don't share)
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Decap CMS local-backend artifacts (only when running npx decap-server)
+.cache/
+
+# Build output (we don't have any, but if you ever add one)
+dist/
+build/
+
+# Dependencies (ditto — there are none right now)
+node_modules/
