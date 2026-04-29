@@ -524,18 +524,25 @@
   }
 
   // -----------------------------------------------------------
-  // Featured recipes — six hand-picked highlights. We pull them
-  // out of window.RECIPES by id so there's a single source of
-  // truth. If data-recipes.js doesn't have one of these IDs yet,
-  // we silently skip it and render whatever's available.
+  // Featured recipes — six random picks per page load. We exclude
+  // whatever recipe is currently Today's Pour so the homepage
+  // doesn't show the same drink twice.
   // -----------------------------------------------------------
-  const FEATURED_IDS = ['latte', 'capp', 'coldbrew', 'flatwhite', 'mocha', 'cortado'];
+  const FEATURED_COUNT = 6;
 
   function getFeatured() {
     const all = window.RECIPES || [];
-    const byId = Object.create(null);
-    all.forEach((r) => { byId[r.id] = r; });
-    return FEATURED_IDS.map((id) => byId[id]).filter(Boolean);
+    if (!all.length) return [];
+    const today = getDailyRecipe(all);
+    const pool = today ? all.filter((r) => r.id !== today.id) : all.slice();
+    // Fisher-Yates partial shuffle: O(n) and only walks the prefix
+    // we actually need. Picks change on every page load.
+    const n = Math.min(FEATURED_COUNT, pool.length);
+    for (let i = 0; i < n; i++) {
+      const j = i + Math.floor(Math.random() * (pool.length - i));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    return pool.slice(0, n);
   }
 
   function recipeCardHTML(r, i) {

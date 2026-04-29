@@ -159,14 +159,12 @@
 }
 
 /* --- Mobile nav --------------------------------------------
-   On phones we keep the brand + the real-page links visible
-   (Today's Menu, Journal) and hide the v1 placeholder links
-   (Techniques, Beans, Our Story). When those become real
-   pages, drop the href="#" selector or wire them up. */
+   All five nav links wrap onto a second row on narrow screens
+   rather than being hidden behind a hamburger. Keep gaps and
+   font-size readable; rely on flex-wrap on chalk-nav__links. */
 @media (max-width: 720px) {
   .chalk-nav { padding: 14px var(--pad-page-x); }
-  .chalk-nav__links { gap: 16px; font-size: 18px; }
-  .chalk-nav__links a[href="#"] { display: none; }
+  .chalk-nav__links { gap: 14px 16px; font-size: 17px; flex-wrap: wrap; row-gap: 6px; }
 }
 @media (max-width: 420px) {
   .chalk-nav__logo { letter-spacing: 0.18em; font-size: 16px; }

@@ -90,13 +90,13 @@
         </header>
         <div class="post__body">${renderBody(post.body)}</div>
         <footer class="post__footer">
-          <a class="post__back" href="journal.html">← back to the journal</a>
+          <a class="post__back" href="journal.html">← back to the blog</a>
         </footer>
       </article>
 
       ${related.length ? `
-        <aside class="related" aria-label="More from the journal">
-          <p class="eyebrow eyebrow--sm">— more from the journal —</p>
+        <aside class="related" aria-label="More from the blog">
+          <p class="eyebrow eyebrow--sm">— more from the blog —</p>
           <div class="related__list">
             ${related.map(relatedCardHTML).join('')}
           </div>

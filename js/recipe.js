@@ -99,7 +99,7 @@
           }
         </section>
 
-        <a class="recipe__back" href="menu.html">← back to today's menu</a>
+        <a class="recipe__back" href="menu.html">← back to recipes</a>
       </article>
     `;
   }

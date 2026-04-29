@@ -23,11 +23,11 @@
   <nav class="chalk-nav" aria-label="Main">
     <a class="chalk-nav__logo" href="index.html">The Daily Pour</a>
     <div class="chalk-nav__links">
-      <a href="menu.html">Today's Menu</a>
-      <a href="#">Techniques</a>
-      <a href="#">Beans</a>
-      <a href="journal.html">Journal</a>
-      <a href="#">Our Story</a>
+      <a href="menu.html">Recipes</a>
+      <a href="techniques.html">Techniques</a>
+      <a href="beans.html">Beans</a>
+      <a href="journal.html">Blog</a>
+      <a href="our-story.html">Our Story</a>
     </div>
   </nav>
 
@@ -181,6 +181,35 @@
     </section>
 
     <!-- ============================================================
+         SAVINGS STRIP — promoted right under the hero so visitors
+         see the cost case before anything else. data-countup
+         elements are ticked up by home.js when they scroll into view.
+         ============================================================ -->
+    <section class="savings-strip">
+      <div class="savings-strip__inner">
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num">$<span data-countup="4.94" data-decimals="2">0.00</span></div>
+          <div class="savings-strip__cap">saved per cup, on average</div>
+        </div>
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num">$<span data-countup="1803" data-decimals="0">0</span></div>
+          <div class="savings-strip__cap">a year, if you drink one a day</div>
+        </div>
+        <div class="savings-strip__cell">
+          <div class="savings-strip__num"><span data-countup="77" data-decimals="0">0</span></div>
+          <div class="savings-strip__cap">recipes to get you started</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TODAY'S POUR — daily-rotating recipe card. Same drink for
+         every visitor on the same calendar day. home.js renders
+         the card body via renderTodaysPour().
+         ============================================================ -->
+    <section class="todays-pour" data-todays-pour></section>
+
+    <!-- ============================================================
          FIVE SCROLL SCENES
          Each <section> has a text column + an SVG slot. JS fills
          the slot from SCENES[scene-key] in home.js, then animates
@@ -215,8 +244,8 @@
         <div class="scene-block__svg" data-scene="book"></div>
         <div class="scene-block__text fade-in">
           <p class="eyebrow eyebrow--sm">— a recipe book, open —</p>
-          <h2 class="scene-block__title">Two hundred recipes, <em class="accent">scribbled out.</em></h2>
-          <p class="scene-block__body">Ingredients, equipment, steps, tips from a barista who actually likes you. Written the way you'd teach a friend, not the way a cookbook talks at you.</p>
+          <h2 class="scene-block__title">Dozens of recipes, <em class="accent">scribbled out.</em></h2>
+          <p class="scene-block__body">Ingredients, equipment, steps, tips from someone who's been figuring this out alongside you. Written the way you'd teach a friend, not the way a cookbook talks at you.</p>
         </div>
       </div>
     </section>
@@ -238,50 +267,9 @@
         <div class="scene-block__text fade-in">
           <p class="eyebrow eyebrow--sm">— and the menu goes up —</p>
           <h2 class="scene-block__title">Today's board, <em class="accent">fresh chalk.</em></h2>
-          <p class="scene-block__body">A rotating lineup of the drinks worth saving on. Tap any recipe below — each one tells you what it costs at the cafe, what it costs on your counter, and exactly how to close the gap.</p>
+          <p class="scene-block__body">A rotating lineup of the drinks worth saving on. <a href="menu.html">Browse the full menu</a> — each recipe tells you what it costs at the cafe, what it costs on your counter, and exactly how to close the gap.</p>
         </div>
       </div>
-    </section>
-
-    <!-- ============================================================
-         SAVINGS STRIP
-         data-countup elements are ticked up by home.js when they
-         scroll into view. Spec overrides the bundle's 3rd stat.
-         ============================================================ -->
-    <section class="savings-strip">
-      <div class="savings-strip__inner">
-        <div class="savings-strip__cell">
-          <div class="savings-strip__num">$<span data-countup="4.63" data-decimals="2">0.00</span></div>
-          <div class="savings-strip__cap">saved per cup, on average</div>
-        </div>
-        <div class="savings-strip__cell">
-          <div class="savings-strip__num">$<span data-countup="1690" data-decimals="0">0</span></div>
-          <div class="savings-strip__cap">a year, if you drink one a day</div>
-        </div>
-        <div class="savings-strip__cell">
-          <div class="savings-strip__num"><span data-countup="200" data-decimals="0">0</span></div>
-          <div class="savings-strip__cap">recipes to get you started</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         TODAY'S POUR — daily-rotating recipe card. Same drink for
-         every visitor on the same calendar day. home.js renders
-         the card body via renderTodaysPour().
-         ============================================================ -->
-    <section class="todays-pour" data-todays-pour></section>
-
-    <!-- ============================================================
-         FEATURED RECIPES
-         home.js renders six cards into the grid below.
-         ============================================================ -->
-    <section class="featured">
-      <header class="featured__header">
-        <p class="eyebrow eyebrow--sm">— featured —</p>
-        <h2 class="featured__title">Six to start with.</h2>
-      </header>
-      <div class="recipe-grid" data-featured-grid></div>
     </section>
 
   </main>

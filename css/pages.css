@@ -998,6 +998,482 @@ em.accent { font-style: italic; color: var(--caramel); font-weight: inherit; }
 }
 
 /* ============================================================
+   TECHNIQUES PAGE — six-card how-to grid
+   Two-up on desktop, stacked on mobile. Cards sit on paper bg.
+   ============================================================ */
+
+.techniques-page {
+  padding: 60px var(--pad-page-x) 100px;
+  background: var(--cream-warm);
+}
+.techniques-page__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+}
+.techniques-page__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: var(--fs-section);
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  color: var(--espresso);
+}
+.techniques-page__sub {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+.techniques-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.technique-card {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--cream-deep);
+  padding: 36px 36px 28px;
+  box-shadow: 0 12px 32px -22px rgba(43, 29, 20, 0.18);
+  color: inherit;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+.technique-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -20px rgba(43, 29, 20, 0.22);
+}
+.technique-card:hover .technique-card__title { color: var(--caramel); }
+.technique-card:hover .technique-card__more  { color: var(--espresso); }
+.technique-card__eyebrow {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  color: var(--caramel);
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+.technique-card__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  color: var(--espresso);
+  transition: color 200ms ease;
+}
+.technique-card__summary {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 0 16px;
+}
+.technique-card__more {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--caramel);
+  transition: color 200ms ease;
+}
+
+.techniques-page__foot {
+  text-align: center;
+  margin: 56px auto 0;
+  font-size: 22px;
+  color: var(--espresso-soft);
+}
+.techniques-page__foot a {
+  color: var(--caramel);
+  border-bottom: 1px solid var(--cream-deep);
+  transition: border-color 200ms ease;
+}
+.techniques-page__foot a:hover { border-color: var(--caramel); }
+
+/* ============================================================
+   TECHNIQUE DETAIL PAGE — long-form, sectioned, paper card
+   Mirrors the post detail layout but with explicit section
+   titles. Max-width 720, generous line-height, paper bg.
+   ============================================================ */
+
+.technique-page {
+  padding: 60px var(--pad-page-x) 80px;
+  background: var(--cream-warm);
+}
+
+.technique {
+  background: var(--paper);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 56px 56px;
+  box-shadow: 0 12px 32px -20px rgba(43, 29, 20, 0.15);
+}
+
+.technique__header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed var(--cream-deep);
+}
+.technique__eyebrow {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--caramel);
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+.technique__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--espresso);
+}
+.technique__summary {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 auto;
+  max-width: 540px;
+}
+
+.technique__section { margin: 36px 0; }
+.technique__section:first-child { margin-top: 0; }
+
+.technique__section-title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  color: var(--espresso);
+}
+
+.technique__section-body p,
+.technique__section-body li {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--espresso-soft);
+}
+.technique__section-body p { margin: 0 0 14px; }
+.technique__section-body p:last-child { margin-bottom: 0; }
+.technique__section-body ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.technique__section-body li { margin-bottom: 8px; }
+.technique__section-body strong { color: var(--espresso); font-weight: 500; }
+.technique__section-body em { font-style: italic; }
+
+.technique__footer {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--cream-deep);
+  text-align: center;
+}
+.technique__back {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--caramel);
+  transition: color 200ms ease;
+}
+.technique__back:hover { color: var(--espresso); }
+
+/* ============================================================
+   BEANS PAGE — long reference primer with anchor nav
+   Single column, paper-card body, sticky-ish toc up top.
+   ============================================================ */
+
+.beans-page {
+  padding: 60px var(--pad-page-x) 100px;
+  background: var(--cream);
+}
+.beans-page__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+.beans-page__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: var(--fs-section);
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  color: var(--espresso);
+}
+.beans-page__sub {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+.beans-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.bean-card {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--cream-deep);
+  padding: 36px 36px 28px;
+  box-shadow: 0 12px 32px -22px rgba(43, 29, 20, 0.18);
+  color: inherit;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+.bean-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -20px rgba(43, 29, 20, 0.22);
+}
+.bean-card:hover .bean-card__title { color: var(--caramel); }
+.bean-card:hover .bean-card__more  { color: var(--espresso); }
+.bean-card__eyebrow {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  color: var(--caramel);
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+.bean-card__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  color: var(--espresso);
+  transition: color 200ms ease;
+}
+.bean-card__summary {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 0 16px;
+}
+.bean-card__more {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--caramel);
+  transition: color 200ms ease;
+}
+
+.beans-page__foot {
+  text-align: center;
+  margin: 56px auto 0;
+  font-size: 22px;
+  color: var(--espresso-soft);
+}
+.beans-page__foot a {
+  color: var(--caramel);
+  border-bottom: 1px solid var(--cream-deep);
+  transition: border-color 200ms ease;
+}
+.beans-page__foot a:hover { border-color: var(--caramel); }
+
+/* ============================================================
+   BEAN DETAIL PAGE — long-form, sectioned, paper card.
+   Mirrors the technique detail layout.
+   ============================================================ */
+
+.bean-page {
+  padding: 60px var(--pad-page-x) 80px;
+  background: var(--cream);
+}
+
+.bean {
+  background: var(--paper);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 56px 56px;
+  box-shadow: 0 12px 32px -20px rgba(43, 29, 20, 0.15);
+}
+
+.bean__header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed var(--cream-deep);
+}
+.bean__eyebrow {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--caramel);
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+.bean__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: var(--espresso);
+}
+.bean__summary {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 auto;
+  max-width: 540px;
+}
+
+.bean__section { margin: 36px 0; }
+.bean__section:first-child { margin-top: 0; }
+
+.bean__section-title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  color: var(--espresso);
+}
+
+.bean__section-body p,
+.bean__section-body li {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--espresso-soft);
+}
+.bean__section-body p { margin: 0 0 14px; }
+.bean__section-body p:last-child { margin-bottom: 0; }
+.bean__section-body ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.bean__section-body li { margin-bottom: 8px; }
+.bean__section-body strong { color: var(--espresso); font-weight: 500; }
+.bean__section-body em { font-style: italic; }
+
+.bean__footer {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--cream-deep);
+  text-align: center;
+}
+.bean__back {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--caramel);
+  transition: color 200ms ease;
+}
+.bean__back:hover { color: var(--espresso); }
+
+/* ============================================================
+   OUR STORY PAGE — about. Single column, paper card, long-form.
+   ============================================================ */
+
+.story-page {
+  padding: 60px var(--pad-page-x) 100px;
+  background: var(--cream-warm);
+}
+
+.story {
+  background: var(--paper);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 56px 72px;
+  box-shadow: 0 12px 32px -20px rgba(43, 29, 20, 0.15);
+}
+
+.story__header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed var(--cream-deep);
+}
+.story__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 12px 0 18px;
+  color: var(--espresso);
+}
+.story__excerpt {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--espresso-soft);
+  margin: 0 auto;
+  max-width: 540px;
+}
+
+.story__body p {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--espresso-soft);
+  margin: 1.2em 0;
+}
+.story__body h2 {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  margin: 2.4em 0 0.6em;
+  line-height: 1.2;
+}
+.story__body blockquote {
+  font-family: var(--font-hand);
+  font-size: 30px;
+  line-height: 1.35;
+  color: var(--caramel);
+  border-left: 2px solid var(--caramel);
+  padding-left: 24px;
+  margin: 2em 0;
+  font-style: normal;
+}
+.story__body strong { color: var(--espresso); font-weight: 500; }
+.story__body em { font-style: italic; }
+.story__body a {
+  color: var(--caramel);
+  border-bottom: 1px solid var(--cream-deep);
+  transition: border-color 200ms ease;
+}
+.story__body a:hover { border-color: var(--caramel); }
+
+.story__footer {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--cream-deep);
+  text-align: center;
+}
+.story__back {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--caramel);
+  transition: color 200ms ease;
+}
+.story__back:hover { color: var(--espresso); }
+
+/* ============================================================
    Mobile (refined further in Phase 11)
    ============================================================ */
 @media (max-width: 900px) {
@@ -1076,6 +1552,46 @@ em.accent { font-style: italic; color: var(--caramel); font-weight: inherit; }
   .post-card { padding: 28px 0; }
   .post-card__title { font-size: 24px; }
 
+  /* --- Techniques page --- */
+  .techniques-page { padding: 36px var(--pad-page-x) 64px; }
+  .techniques-page__header { margin-bottom: 36px; }
+  .techniques-grid { grid-template-columns: 1fr; gap: 22px; }
+  .technique-card { padding: 28px 24px 22px; }
+  .technique-card__title { font-size: 26px; }
+  .technique-card__summary { font-size: 16px; }
+
+  /* --- Technique detail --- */
+  .technique-page { padding: 32px 0 60px; }
+  .technique { padding: 40px 24px 50px; }
+  .technique__title { font-size: 32px; }
+  .technique__section-title { font-size: 22px; }
+  .technique__section-body p,
+  .technique__section-body li { font-size: 17px; line-height: 1.65; }
+
+  /* --- Beans index --- */
+  .beans-page { padding: 36px var(--pad-page-x) 64px; }
+  .beans-page__header { margin-bottom: 36px; }
+  .beans-grid { grid-template-columns: 1fr; gap: 22px; }
+  .bean-card { padding: 28px 24px 22px; }
+  .bean-card__title { font-size: 26px; }
+  .bean-card__summary { font-size: 16px; }
+
+  /* --- Bean detail --- */
+  .bean-page { padding: 32px 0 60px; }
+  .bean { padding: 40px 24px 50px; }
+  .bean__title { font-size: 32px; }
+  .bean__section-title { font-size: 22px; }
+  .bean__section-body p,
+  .bean__section-body li { font-size: 17px; line-height: 1.65; }
+
+  /* --- Our Story page --- */
+  .story-page { padding: 32px 0 60px; }
+  .story { padding: 40px 24px 50px; }
+  .story__title { font-size: 32px; }
+  .story__body p { font-size: 17px; }
+  .story__body h2 { font-size: 24px; }
+  .story__body blockquote { font-size: 24px; padding-left: 18px; }
+
   /* --- Post detail --- */
   .post-page { padding: 32px 0 60px; }
   .post { padding: 40px 24px 50px; }
@@ -1092,15 +1608,21 @@ em.accent { font-style: italic; color: var(--caramel); font-weight: inherit; }
   .scene-block__title  { font-size: 32px; }
   .recipe__title       { font-size: 30px; }
   .post__title         { font-size: 28px; }
+  .story__title        { font-size: 28px; }
   .pour-card__name     { font-size: 28px; }
   .savings-strip__num  { font-size: 52px; }
   .featured__title,
   .menu-page__title,
-  .journal-page__title { font-size: 36px; }
+  .journal-page__title,
+  .techniques-page__title,
+  .beans-page__title { font-size: 36px; }
   /* Cards inherit a paper-card padding via component CSS;
      pull recipe/post/pour padding in a touch more on tiny screens. */
   .recipe { padding: 28px 18px 40px; }
   .post   { padding: 32px 18px 44px; }
+  .story  { padding: 32px 18px 44px; }
+  .technique { padding: 32px 18px 44px; }
+  .bean   { padding: 32px 18px 44px; }
   .pour-card { padding: 28px 18px 20px; }
   .recipe__cost { margin: 24px -18px; padding: 28px 18px; }
   .journal-list { padding: 4px 18px; }

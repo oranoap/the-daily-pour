@@ -19,6 +19,7 @@
   'use strict';
 
   const STORAGE_KEY = 'tdp:music';
+  const TRACK_KEY   = 'tdp:music:track';
   const VOLUME     = 0.3;
   const FADE_MS    = 2000;
   const TRACKS = [
@@ -32,7 +33,12 @@
   let fadeRaf = 0;
 
   function pickTrack() {
-    return TRACKS[Math.floor(Math.random() * TRACKS.length)];
+    let saved = null;
+    try { saved = sessionStorage.getItem(TRACK_KEY); } catch (_) {}
+    if (saved && TRACKS.indexOf(saved) !== -1) return saved;
+    const chosen = TRACKS[Math.floor(Math.random() * TRACKS.length)];
+    try { sessionStorage.setItem(TRACK_KEY, chosen); } catch (_) {}
+    return chosen;
   }
 
   function ensureAudio() {
