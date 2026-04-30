@@ -49,7 +49,15 @@
       return;
     }
 
-    document.title = t.title + ' · The Daily Pour';
+    if (window.TDP && window.TDP.setMeta) {
+      window.TDP.setMeta({
+        title: t.title + ' · The Daily Pour',
+        description: t.summary || '',
+        url: 'https://dailypour.cafe/technique.html?id=' + t.id,
+      });
+    } else {
+      document.title = t.title + ' · The Daily Pour';
+    }
 
     // Two related cards: the next two in the list, wrapping around.
     const idx = all.indexOf(t);

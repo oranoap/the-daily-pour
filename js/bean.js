@@ -47,7 +47,15 @@
       return;
     }
 
-    document.title = b.title + ' · The Daily Pour';
+    if (window.TDP && window.TDP.setMeta) {
+      window.TDP.setMeta({
+        title: b.title + ' · The Daily Pour',
+        description: b.summary || '',
+        url: 'https://dailypour.cafe/bean.html?id=' + b.id,
+      });
+    } else {
+      document.title = b.title + ' · The Daily Pour';
+    }
 
     // Two related cards: the next two in the list, wrapping around.
     const idx = all.indexOf(b);

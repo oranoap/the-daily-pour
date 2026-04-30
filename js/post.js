@@ -73,7 +73,15 @@
       return;
     }
 
-    document.title = post.title + ' — The Daily Pour';
+    if (window.TDP && window.TDP.setMeta) {
+      window.TDP.setMeta({
+        title: post.title + ' · The Daily Pour',
+        description: post.excerpt || '',
+        url: 'https://dailypour.cafe/post.html?id=' + post.id,
+      });
+    } else {
+      document.title = post.title + ' · The Daily Pour';
+    }
 
     const related = all
       .filter((p) => p.id !== post.id)

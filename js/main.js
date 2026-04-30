@@ -106,6 +106,44 @@
     return '<span class="ingredient-name">' + escapeHtml(line) + '</span>';
   }
 
+  // Detail pages call this once they've loaded their data. Updates
+  // title, description, canonical, and Open Graph + Twitter Card
+  // tags so that crawlers and social previews get per-page metadata
+  // even though the content is rendered client-side.
+  function setMeta(opts) {
+    const title = opts.title;
+    const desc  = opts.description || '';
+    const url   = opts.url || location.href.split('#')[0];
+    if (title) document.title = title;
+
+    function setOrCreate(selector, attr, value) {
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        const parts = selector.match(/\[([^=]+)="([^"]+)"\]/);
+        if (parts) el.setAttribute(parts[1], parts[2]);
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, value);
+    }
+
+    if (desc) setOrCreate('meta[name="description"]', 'content', desc);
+    setOrCreate('meta[property="og:title"]',       'content', title || '');
+    setOrCreate('meta[property="og:description"]', 'content', desc);
+    setOrCreate('meta[property="og:url"]',         'content', url);
+    setOrCreate('meta[name="twitter:title"]',       'content', title || '');
+    setOrCreate('meta[name="twitter:description"]', 'content', desc);
+
+    // Canonical link tag
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
+  }
+
   // Public namespace — pages call TDP.observeFadeIns(node) after
   // they render dynamic content that contains .fade-in elements.
   window.TDP = window.TDP || {};
@@ -113,6 +151,7 @@
   window.TDP.recipeCardHTML   = recipeCardHTML;
   window.TDP.escapeHtml       = escapeHtml;
   window.TDP.formatIngredient = formatIngredient;
+  window.TDP.setMeta          = setMeta;
 
   // Initial pass for static .fade-in elements present at load time.
   if (document.readyState === 'loading') {

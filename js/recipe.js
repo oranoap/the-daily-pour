@@ -189,7 +189,17 @@
       return;
     }
 
-    document.title = recipe.name + ' — The Daily Pour';
+    const saved = (recipe.cafePrice - recipe.homeCost).toFixed(2);
+    const desc = recipe.description + ' Make it at home for $' + recipe.homeCost.toFixed(2) + ' instead of paying $' + recipe.cafePrice.toFixed(2) + ' at the cafe — save $' + saved + ' a cup.';
+    if (window.TDP && window.TDP.setMeta) {
+      window.TDP.setMeta({
+        title: recipe.name + ' · The Daily Pour',
+        description: desc,
+        url: 'https://dailypour.cafe/recipe.html?id=' + recipe.id,
+      });
+    } else {
+      document.title = recipe.name + ' · The Daily Pour';
+    }
     root.innerHTML = renderRecipe(recipe);
     setupCostCalc(recipe);
   }
